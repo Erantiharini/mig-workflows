@@ -1,0 +1,37 @@
+name: Features
+on:
+  push:
+    paths: ['src/**']
+jobs:
+  basic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo ${{ secrets.TOKEN }} ${{ vars.REGION }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: out
+          path: out.txt
+      - name: Main only
+        if: github.ref == 'refs/heads/main'
+        run: echo main
+  mac-job:
+    runs-on: macos-latest
+    steps:
+      - run: echo mac
+  db-job:
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis
+    steps:
+      - run: echo db
+  unknown-action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: some-org/some-action@v1
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo deploying
