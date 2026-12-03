@@ -1,9 +1,0 @@
-name: Existing
-on:
-  push:
-    branches: [main]
-jobs:
-  hello:
-    runs-on: exigit-job-host
-    steps:
-      - run: echo existing
