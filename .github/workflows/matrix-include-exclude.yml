@@ -1,0 +1,18 @@
+name: Matrix include exclude
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20]
+        flavor: [a, b]
+        exclude:
+          - node: 18
+            flavor: b
+        include:
+          - node: 22
+            flavor: c
+    steps:
+      - run: echo "${{ matrix.node }} ${{ matrix.flavor }}"
