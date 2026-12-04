@@ -1,0 +1,11 @@
+name: Matrix computed
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        item: ${{ fromJson('["a","b","c"]') }}
+    steps:
+      - run: echo "${{ matrix.item }}"
