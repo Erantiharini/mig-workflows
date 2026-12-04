@@ -1,0 +1,14 @@
+name: If unsupported
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "first"
+      - name: Always run
+        if: always()
+        run: echo "cleanup"
+      - name: On failure
+        if: failure()
+        run: echo "failed"
