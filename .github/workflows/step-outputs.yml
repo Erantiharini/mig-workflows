@@ -1,0 +1,10 @@
+name: Step outputs
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - id: gen
+        run: echo "value=hello" >> "$GITHUB_OUTPUT"
+      - run: echo "${{ steps.gen.outputs.value }}"
