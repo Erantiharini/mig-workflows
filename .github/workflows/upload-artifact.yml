@@ -1,0 +1,12 @@
+name: Upload artifact
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "hello" > out.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: out
+          path: out.txt
