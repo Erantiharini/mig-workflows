@@ -1,0 +1,17 @@
+name: Paths filter if
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: changes
+        with:
+          filters: |
+            src:
+              - 'src/**'
+      - name: Build src
+        if: steps.changes.outputs.src == 'true'
+        run: echo "src changed"
